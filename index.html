@@ -1,0 +1,406 @@
+<!-- Save as: gurdeep_birthday.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy 20th Birthday, Gurdeep!</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6EE7B7;
+      --muted:#A8B3C6;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --gold: #FFD166;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(110,231,183,0.05), transparent 8%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(255,209,102,0.03), transparent 8%),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:920px;
+      max-width:96%;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 12px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:24px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .left{
+      padding:18px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      justify-content:center;
+    }
+
+    h1{
+      margin:0;
+      font-size:34px;
+      letter-spacing:-0.6px;
+      color:var(--gold);
+    }
+    p.lead{
+      margin:0;
+      font-size:16px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .highlight{
+      color:var(--accent);
+      font-weight:600;
+    }
+
+    .badges{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .badge{
+      background:var(--glass);
+      border-radius:999px;
+      padding:8px 12px;
+      font-weight:600;
+      font-size:13px;
+      color: #E8FFF4;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .actions{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+    }
+
+    .btn{
+      background:linear-gradient(180deg,var(--accent), #2fd09f);
+      color:#042018;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(12,43,34,0.25);
+    }
+
+    .btn.secondary{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:none;
+      font-weight:600;
+    }
+
+    .right{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+      border-radius:12px;
+    }
+
+    .avatar{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:conic-gradient(from 210deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:4px solid rgba(255,255,255,0.03);
+      font-size:64px;
+      font-weight:800;
+      color:var(--accent);
+      box-shadow: 0 8px 30px rgba(12,21,34,0.6);
+    }
+
+    .meta{
+      text-align:center;
+    }
+    .meta small{
+      display:block;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    footer{
+      position:absolute;
+      left:20px;
+      bottom:18px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Confetti canvas full cover */
+    canvas#confetti {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:10;
+    }
+
+    /* subtle pulse */
+    @keyframes pulse {
+      0%{ transform: translateY(0px) }
+      50%{ transform: translateY(-6px) }
+      100%{ transform: translateY(0px) }
+    }
+    .avatar{ animation: pulse 3s ease-in-out infinite; }
+
+    /* Message card inside */
+    .message {
+      margin-top:8px;
+      background: linear-gradient(180deg,var(--glass), var(--glass-2));
+      border-radius:10px;
+      padding:14px;
+      color:#ecf7ff;
+      border:1px solid rgba(255,255,255,0.02);
+      font-size:15px;
+      line-height:1.45;
+    }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:18px; gap:18px; }
+      .right{ order:-1; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <canvas id="confetti"></canvas>
+
+    <div class="card" role="region" aria-label="Birthday card for Gurdeep Singh">
+      <div class="left">
+        <h1>Happy 20th Birthday, <span class="highlight">Gurdeep Singh</span> 🎉</h1>
+        <p class="lead">
+          Wishing you a year of bold ideas, elegant models, and meaningful breakthroughs.
+          At 20, your dedication to <span class="highlight">AI &amp; Machine Learning</span> and your specialization in
+          <span class="highlight">Data Science</span> are already shaping a promising future. It is an honour to pursue Computer Science and Engineering alongside you.
+        </p>
+
+        <div class="badges" aria-hidden="true">
+          <div class="badge">AI • ML Enthusiast</div>
+          <div class="badge">Data Science</div>
+          <div class="badge">Engineering — CSE</div>
+          <div class="badge">Team Player</div>
+        </div>
+
+        <div class="message" id="messageText">
+          Dear Gurdeep,<br><br>
+          Congratulations on turning 20. Keep pushing boundaries, stay curious, and keep building systems that matter.
+          May you find rewarding projects, wise mentors, and the satisfaction of solving real problems with elegant solutions.
+          Best wishes for health, growth, and success — today and always.
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="playBtn" title="Play birthday tune">Play Birthday Tune</button>
+          <button class="btn secondary" id="copyBtn" title="Copy message to clipboard">Copy Message</button>
+        </div>
+
+        <footer>From a friend and fellow Data Science student</footer>
+      </div>
+
+      <div class="right" aria-hidden="false">
+        <div class="avatar" aria-hidden="true">GS</div>
+        <div class="meta">
+          <div style="font-weight:700; font-size:18px;">Gurdeep Singh</div>
+          <small>20 years • AI / ML • Data Science • CSE</small>
+        </div>
+
+        <div style="width:100%; margin-top:10px; font-size:13px; color:var(--muted); text-align:center;">
+          Click <strong>Play Birthday Tune</strong> for a short celebratory melody and watch the confetti.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Confetti ----------
+    (function(){
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      const pieces = [];
+      const PI = Math.PI;
+
+      function rand(min, max){ return Math.random()*(max-min)+min; }
+
+      class Piece {
+        constructor(){
+          this.x = rand(0, W);
+          this.y = rand(-H, 0);
+          this.w = rand(6, 14);
+          this.h = rand(8, 18);
+          this.vx = rand(-0.5, 0.5);
+          this.vy = rand(1, 4);
+          this.rot = rand(0, PI*2);
+          this.vr = rand(-0.08, 0.08);
+          this.color = `hsl(${~~rand(0,360)}, 80%, 60%)`;
+        }
+        update(){
+          this.x += this.vx;
+          this.y += this.vy;
+          this.rot += this.vr;
+          if(this.y > H + 40) {
+            this.y = rand(-200, -40);
+            this.x = rand(0, W);
+          }
+        }
+        draw(){
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rot);
+          ctx.fillStyle = this.color;
+          ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h);
+          ctx.restore();
+        }
+      }
+
+      function initPieces(n=140){
+        pieces.length = 0;
+        for(let i=0;i<n;i++) pieces.push(new Piece());
+      }
+
+      function resize(){
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+
+      function animate(){
+        ctx.clearRect(0,0,W,H);
+        for(const p of pieces){
+          p.update();
+          p.draw();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', ()=>{
+        resize();
+        initPieces(100);
+      });
+
+      initPieces(120);
+      animate();
+
+      // brief burst when user presses Play
+      window.confettiBurst = function(){
+        for(let i=0;i<30;i++) pieces.push(new Piece());
+      }
+    })();
+
+    // ---------- Birthday Tune (WebAudio) ----------
+    (function(){
+      const playBtn = document.getElementById('playBtn');
+      let audioCtx = null;
+
+      function playMelody(){
+        if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+
+        // simple melody notes (frequencies)
+        const notes = [
+          523.25, 523.25, 659.25, 523.25, 783.99, // "Happy"
+          523.25, 523.25, 659.25, 523.25, 880.00, // "Birthday"
+          659.25, 587.33, 523.25, 440.00 // short finish
+        ];
+        const durations = [0.36,0.36,0.72,0.72,1.1, 0.36,0.36,0.72,0.72,1.1, 0.4,0.4,0.8,1.6];
+
+        let t = now;
+        for(let i=0;i<notes.length;i++){
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.frequency.value = notes[i];
+          o.type = 'sine';
+          g.gain.value = 0.0001;
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(t);
+          g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + durations[i] - 0.04);
+          o.stop(t + durations[i]);
+          t += durations[i];
+        }
+      }
+
+      playBtn.addEventListener('click', () => {
+        try {
+          // must be triggered by user gesture
+          playMelody();
+          // small visual confetti burst
+          if(window.confettiBurst) window.confettiBurst();
+        } catch(e) {
+          console.warn('Audio context error', e);
+        }
+      });
+    })();
+
+    // ---------- Copy Message ----------
+    (function(){
+      const copyBtn = document.getElementById('copyBtn');
+      const msgNode = document.getElementById('messageText');
+
+            copyBtn.addEventListener('click', async () => {
+              const text = `Happy 20th Birthday, Gurdeep Singh!
+      
+      Dear Gurdeep,
+      
+      Congratulations on turning 20. Keep pushing boundaries, stay curious, and keep building systems that matter.
+      May you find rewarding projects, wise mentors, and the satisfaction of solving real problems with elegant solutions.
+      Best wishes for health, growth, and success — today and always.
+      
+      — From a friend and fellow Data Science student.`;
+      
+              try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(()=> copyBtn.textContent = 'Copy Message', 1800);
+        } catch (e) {
+          // fallback
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(()=> copyBtn.textContent = 'Copy Message', 1800);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
